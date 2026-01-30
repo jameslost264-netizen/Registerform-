@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำถามสำคัญ</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ffffff;
+            margin-bottom: 40px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 15px 28px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .yes {
+            background-color: #ff4d6d;
+            color: white;
+            margin-right: 20px;
+        }
+
+        .no {
+            background-color: white;
+            color: #333;
+            position: absolute;
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 2rem;
+            color: white;
+            display: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-120px) scale(1.5);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>เป็นแฟนกันมั้ย</h1>
+
+    <button class="yes" onclick="yesClick()">ตกลง 💖</button>
+    <button class="no" id="noBtn">ไม่ตก 😅</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseenter", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    function moveButton() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function yesClick() {
+        const result = document.getElementById("result");
+        result.style.display = "block";
+        result.innerText = "เย้! เราเป็นแฟนกันแล้ว 💕";
+
+        for (let i = 0; i < 15; i++) {
+            createHeart();
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight - 30 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
